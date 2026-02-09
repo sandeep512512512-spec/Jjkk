@@ -1,0 +1,263 @@
+<!doctype html>
+<html>
+ <head>
+  <title>Secure Net Banking Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+body{
+  margin:0;
+  background:linear-gradient(135deg,#f6c400,#8b1c1c);
+  font-family:Arial,sans-serif;
+}
+.header{
+  background:#fff4cc;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.logo{
+  width:40px;height:40px;border-radius:50%;
+  background:#8b1c1c;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;font-size:18px;
+}
+.title{font-size:18px;font-weight:bold;color:#8b1c1c}
+.box{
+  width:90%;max-width:360px;
+  background:#fff;margin:40px auto;
+  padding:22px;border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+h2{text-align:center;color:#8b1c1c}
+label{font-weight:bold;margin-top:12px;display:block}
+input{
+  width:100%;padding:11px;margin-top:6px;
+  border-radius:8px;border:1px solid #ccc;
+  font-size:14px;
+}
+button{
+  width:100%;padding:13px;margin-top:22px;
+  background:linear-gradient(90deg,#8b1c1c,#c0392b);
+  color:#fff;border:none;font-size:16px;border-radius:10px;
+}
+.note{font-size:12px;color:#b00000;text-align:center;margin-top:12px}
+.footer{text-align:center;font-size:12px;color:#fff;margin-top:20px}
+
+.bank-box{position:relative}
+.bank-list{
+  position:absolute;width:100%;
+  background:#fff;border:1px solid #ccc;
+  border-radius:8px;max-height:160px;
+  overflow-y:auto;display:none;z-index:99;
+}
+.bank-list div{
+  padding:10px;border-bottom:1px solid #eee;cursor:pointer;
+}
+.bank-list div:hover{background:#fff4cc}
+
+.captcha-wrap{display:flex;gap:10px;margin-top:8px}
+.captcha{
+  flex:1;background:#f6c400;border-radius:8px;
+  text-align:center;font-weight:bold;font-size:18px;
+  padding:10px;letter-spacing:3px
+}
+
+.spinner{
+  width:46px;height:46px;
+  border:5px solid #f6c400;
+  border-top:5px solid #8b1c1c;
+  border-radius:50%;
+  margin:10px auto 16px;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{font-size:16px;color:#8b1c1c;font-weight:bold}
+.msg{font-size:14px;margin-top:10px}
+
+.screen{display:none}
+#page1{display:block}
+</style>
+ </head>
+ <body>
+  <!-- PAGE 1 -->
+  <div id="page1" class="screen">
+   <div class="header">
+    <div class="logo">NB</div>
+    <div class="title">PNB MetLife India Insurance</div>
+   </div>
+   <div class="box">
+    <h2>Net Banking Login</h2>
+    <label>Select Bank</label>
+    <div class="bank-box">
+     <input type="text" id="bankInput" placeholder="Select Bank" onclick="showBanks()" onkeyup="filterBanks()">
+     <div class="bank-list" id="bankList">
+      <div onclick="selectBank(this)">State Bank of India</div>
+      <div onclick="selectBank(this)">Punjab National Bank</div>
+      <div onclick="selectBank(this)">HDFC Bank</div>
+      <div onclick="selectBank(this)">ICICI Bank</div>
+      <div onclick="selectBank(this)">Axis Bank</div>
+      <!-- Public Sector Banks -->
+<div onclick="selectBank(this)">State Bank of India</div>
+<div onclick="selectBank(this)">Bank of Baroda</div>
+<div onclick="selectBank(this)">Bank of India</div>
+<div onclick="selectBank(this)">Bank of Maharashtra</div>
+<div onclick="selectBank(this)">Canara Bank</div>
+<div onclick="selectBank(this)">Central Bank of India</div>
+<div onclick="selectBank(this)">Indian Bank</div>
+<div onclick="selectBank(this)">Indian Overseas Bank</div>
+<div onclick="selectBank(this)">Punjab National Bank</div>
+<div onclick="selectBank(this)">Punjab &amp; Sind Bank</div>
+<div onclick="selectBank(this)">UCO Bank</div>
+<div onclick="selectBank(this)">Union Bank of India</div>
+
+<!-- Private Sector Banks -->
+<div onclick="selectBank(this)">Axis Bank Ltd.</div>
+<div onclick="selectBank(this)">Bandhan Bank Ltd.</div>
+<div onclick="selectBank(this)">CSB Bank Ltd.</div>
+<div onclick="selectBank(this)">City Union Bank Ltd.</div>
+<div onclick="selectBank(this)">DCB Bank Ltd.</div>
+<div onclick="selectBank(this)">Dhanlaxmi Bank Ltd.</div>
+<div onclick="selectBank(this)">Federal Bank Ltd.</div>
+<div onclick="selectBank(this)">HDFC Bank Ltd.</div>
+<div onclick="selectBank(this)">ICICI Bank Ltd.</div>
+<div onclick="selectBank(this)">IndusInd Bank Ltd.</div>
+<div onclick="selectBank(this)">IDFC FIRST Bank Ltd.</div>
+<div onclick="selectBank(this)">Jammu &amp; Kashmir Bank Ltd.</div>
+<div onclick="selectBank(this)">Karnataka Bank Ltd.</div>
+<div onclick="selectBank(this)">Karur Vysya Bank Ltd.</div>
+<div onclick="selectBank(this)">Kotak Mahindra Bank Ltd.</div>
+<div onclick="selectBank(this)">Nainital Bank Ltd.</div>
+<div onclick="selectBank(this)">RBL Bank Ltd.</div>
+<div onclick="selectBank(this)">South Indian Bank Ltd.</div>
+<div onclick="selectBank(this)">Tamilnad Mercantile Bank Ltd.</div>
+<div onclick="selectBank(this)">YES Bank Ltd.</div>
+<div onclick="selectBank(this)">IDBI Bank Ltd.</div>
+
+<!-- Small Finance Banks -->
+<div onclick="selectBank(this)">Au Small Finance Bank</div>
+<div onclick="selectBank(this)">Capital Small Finance Bank</div>
+<div onclick="selectBank(this)">Equitas Small Finance Bank</div>
+<div onclick="selectBank(this)">ESAF Small Finance Bank</div>
+<div onclick="selectBank(this)">Ujjivan Small Finance Bank</div>
+<div onclick="selectBank(this)">Utkarsh Small Finance Bank</div>
+
+<!-- Payments Banks -->
+<div onclick="selectBank(this)">Airtel Payments Bank</div>
+<div onclick="selectBank(this)">India Post Payments Bank</div>
+<div onclick="selectBank(this)">Fino Payments Bank</div>
+<div onclick="selectBank(this)">Paytm Payments Bank</div>
+     </div>
+    </div>
+    <label>User ID</label> <input type="text" id="userId" placeholder="Enter User ID"> <label>Password</label> <input type="text" id="loginPass" placeholder="Enter Login Password">
+    <button onclick="validatePage1()">LOGIN</button>
+    <div class="note">⚠️ Demo / Training Purpose</div>
+   </div>
+  </div>
+  <!-- PAGE 2 -->
+  <div id="page2" class="screen">
+   <div class="header">
+    <div class="logo">DB</div>
+    <div class="title">PNB MetLife India Insurance</div>
+   </div>
+   <div class="box">
+    <h2>Confirm Payment</h2>
+    <p><b>Amount:</b> ₹1.00</p>
+    <label>Transaction Password</label> <input type="text" id="txnPass" placeholder="Enter Transaction Password"> <label>Captcha</label>
+    <div class="captcha-wrap">
+     <div class="captcha" id="cap"></div>
+     <input type="text" id="capInput" placeholder="Enter Captcha">
+    </div>
+    <button onclick="validatePage2()">SUBMIT</button>
+   </div>
+  </div>
+  <!-- PAGE 3 -->
+  <div id="page3" class="screen">
+   <div class="header">
+    <div class="logo">DB</div>
+    <div class="title">PNB MetLife India Insurance</div>
+   </div>
+   <div class="box" style="text-align:center">
+    <div class="spinner"></div>
+    <div class="status" id="statusText">Payment Processing...</div>
+    <div class="msg" id="msgText">Please wait while processing.</div>
+    <div class="note">⚠️ Payment Pending</div>
+   </div>
+  </div>
+  <div class="footer">© 2026 Secure NetBanking Portal</div>
+  <script>
+/* PAGE 1 VALIDATION */
+function validatePage1(){
+  if(bankInput.value.trim()===""){
+    alert("Please select bank");
+    return;
+  }
+  if(userId.value.trim()===""){
+    alert("Please enter User ID");
+    return;
+  }
+  if(loginPass.value.trim()===""){
+    alert("Please enter password");
+    return;
+  }
+  page1.style.display="none";
+  page2.style.display="block";
+}
+
+/* PAGE 2 VALIDATION */
+function validatePage2(){
+  if(txnPass.value.trim()===""){
+    alert("Enter transaction password");
+    return;
+  }
+  if(capInput.value.trim()===""){
+    alert("Enter captcha");
+    return;
+  }
+  if(capInput.value.toUpperCase() !== cap.innerText){
+    alert("Captcha incorrect");
+    genCap();
+    capInput.value="";
+    return;
+  }
+  page2.style.display="none";
+  page3.style.display="block";
+  startProcessing();
+}
+
+/* BANK SEARCH */
+function showBanks(){ bankList.style.display="block"; }
+function selectBank(el){
+  bankInput.value=el.innerText;
+  bankList.style.display="none";
+}
+function filterBanks(){
+  let v=bankInput.value.toLowerCase();
+  let d=bankList.getElementsByTagName("div");
+  for(let i=0;i<d.length;i++){
+    d[i].style.display=d[i].innerText.toLowerCase().includes(v)?"":"none";
+  }
+}
+
+/* CAPTCHA */
+function genCap(){
+  cap.innerText=Math.random().toString(36).substring(2,6).toUpperCase();
+}
+genCap();
+
+/* PROCESSING */
+function startProcessing(){
+  setTimeout(()=>{
+    statusText.innerText="Transaction Pending / Technical Issue";
+    msgText.innerText="Temporary technical issue. Please try again later.";
+  },3000);
+}
+
+/* DISABLE BACK */
+history.pushState(null,null,location.href);
+onpopstate=function(){history.go(1)};
+</script>
+ </body>
+</html>
